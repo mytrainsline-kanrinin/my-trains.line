@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="特急あずさ17号">
+  <meta name="description" content="あらゆる鉄道のすべてを載せたページ - My-Trains Line（瞬く鉄道）">
+  <title>My-Trains Line（瞬く鉄道） | 鉄道サウンド・研究・旅の総合サイト</title>
+  <style>
+    :root {
+      /* デフォルト：あずさテーマ */
+      --primary: #6C3F99;      /* メインカラー */
+      --accent: #F5F7FA;       /* サイドカラー */
+      --bg: #f3eff8;
+      --surface: #ffffff;
+      --surface-sub: #f8fafc;
+      --text: #1e293b;
+      --subtext: #64748b;
+      --border: #cbd5e1;
+      --shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      --accent-text: #6C3F99;  /* サイドカラー上の文字色 */
+    }
+
+    /* あずさテーマ */
+    body.theme-azusa {
+      --primary: #6C3F99;
+      --accent: #F5F7FA;
+      --bg: #f3eff8;
+      --accent-text: #6C3F99;
+    }
+
+    /* スカレンジテーマ */
+    body.theme-sukarenji {
+      --primary: #164584;      /* メインカラー */
+      --accent: #D6BC96;       /* サイドカラー */
+      --bg: #eff4fa;
+      --accent-text: #164584;
+    }
+
+    /* 常磐線テーマ（一色） */
+    body.theme-joban {
+      --primary: #00B261;
+      --accent: #00B261;
+      --bg: #eefaf4;
+      --accent-text: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background-color 0.3s, color 0.3s;
+    }
+
+    /* 駅名標風ヘッダー */
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, color-mix(in srgb, var(--primary) 78%, #000) 100%);
+      color: #fff;
+      padding: 20px 16px 18px;
+      border-bottom: 8px solid var(--accent);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+      position: relative;
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .station-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+    }
+
+    .station-code {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fff;
+      color: var(--primary);
+      font-weight: 900;
+      padding: 2px 10px;
+      border-radius: 4px;
+      letter-spacing: 0.05em;
+    }
+
+    .station-code span {
+      background: var(--accent);
+      color: var(--accent-text);
+      border: 1px solid rgba(0,0,0,0.15);
+      padding: 0 5px;
+      border-radius: 2px;
+      font-size: 0.72rem;
+    }
+
+    .station-sign {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .station-title h1 {
+      font-size: 1.85rem;
+      letter-spacing: 0.05em;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+    }
+
+    .station-title p {
+      font-size: 0.9rem;
+      opacity: 0.92;
+    }
+
+    /* 路線カラー切替ボタン */
+    .theme-switcher {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .theme-btn {
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s;
+      backdrop-filter: blur(4px);
+    }
+
+    .theme-btn:hover,
+    .theme-btn.active {
+      background: #fff;
+      color: var(--primary);
+      border-color: #fff;
+      transform: translateY(-1px);
+    }
+
+    /* 2段式リアルLED発車標 */
+    .led-board {
+      background: #0d0d0d;
+      border: 4px solid #2d3748;
+      border-radius: 10px;
+      margin-top: 16px;
+      padding: 10px 14px;
+      font-family: "Courier New", monospace;
+      box-shadow: inset 0 0 14px rgba(0, 0, 0, 0.9), 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .led-row {
+      display: grid;
+      grid-template-columns: 74px 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 0;
+    }
+
+    .led-row + .led-row {
+      border-top: 1px dashed #262626;
+      margin-top: 4px;
+      padding-top: 6px;
+    }
+
+    .led-type {
+      text-align: center;
+      font-weight: bold;
+      font-size: 0.78rem;
+      padding: 2px 6px;
+      border-radius: 3px;
+    }
+
+    .led-type.exp {
+      background: #ff5500;
+      color: #000;
+    }
+
+    .led-type.local {
+      background: #00cc44;
+      color: #000;
+    }
+
+    .led-marquee {
+      overflow: hidden;
+      white-space: nowrap;
+      color: #ffaa00;
+      font-weight: bold;
+      font-size: 0.94rem;
+      text-shadow: 0 0 6px rgba(255, 170, 0, 0.45);
+    }
+
+    .led-marquee span {
+      display: inline-block;
+      padding-left: 100%;
+      animation: marquee 20s linear infinite;
+    }
+
+    .led-subtext {
+      color: #33ff66;
+      font-size: 0.88rem;
+      font-weight: bold;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-shadow: 0 0 6px rgba(51, 255, 102, 0.4);
+    }
+
+    @keyframes marquee {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .led-clock {
+      color: #33ff66;
+      font-weight: bold;
+      font-size: 0.96rem;
+      background: #1a1a1a;
+      padding: 2px 8px;
+      border-radius: 4px;
+      border: 1px solid #333;
+      text-shadow: 0 0 6px rgba(51, 255, 102, 0.5);
+    }
+
+    /* 駅ナカ・クイックナビゲーションバー */
+    .quick-nav {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .quick-nav-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 8px 16px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .quick-nav-inner::-webkit-scrollbar {
+      display: none;
+    }
+
+    .quick-nav a {
+      white-space: nowrap;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.82rem;
+      font-weight: bold;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      transition: all 0.15s;
+    }
+
+    .quick-nav a:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* メインレイアウト */
+    main {
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    /* 車両写真＆ステータスカード */
+    .top-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    @media (max-width: 760px) {
+      .top-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .photo-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .photo-frame {
+      position: relative;
+      overflow: hidden;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #000;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      display: block;
+      height: auto;
+      transition: transform 0.35s ease;
+    }
+
+    .photo-frame:hover img {
+      transform: scale(1.03);
+    }
+
+    .photo-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(0, 0, 0, 0.72);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: bold;
+      padding: 3px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(4px);
+    }
+
+    .photo-caption {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      font-weight: bold;
+      text-align: center;
+      color: var(--text);
+    }
+
+    .photo-sub {
+      font-size: 0.8rem;
+      color: var(--subtext);
+      text-align: center;
+      margin-top: 2px;
+    }
+
+    /* 運行情報・ガチャ・カウンター */
+    .info-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .info-box h2 {
+      font-size: 1.05rem;
+      color: var(--primary);
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .news-list {
+      list-style: none;
+      font-size: 0.86rem;
+    }
+
+    .news-list li {
+      padding: 7px 0;
+      border-bottom: 1px dashed var(--border);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .news-tag {
+      font-size: 0.7rem;
+      font-weight: bold;
+      padding: 1px 6px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .news-tag.new {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .news-tag.info {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    /* 今日の推し車両おみくじボックス */
+    .omikuji-box {
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .omikuji-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .omikuji-title {
+      font-size: 0.85rem;
+      font-weight: bold;
+    }
+
+    .omikuji-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.1s;
+    }
+
+    .omikuji-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .omikuji-result {
+      font-size: 0.85rem;
+      color: var(--text);
+      background: var(--surface);
+      padding: 8px 10px;
+      border-radius: 6px;
+      border: 1px dashed var(--border);
+    }
+
+    /* 懐かしのアクセスカウンター＋キリ番 */
+    .counter-box {
+      padding: 10px 12px;
+      background: var(--surface-sub);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.84rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .counter-digits {
+      font-family: "Courier New", monospace;
+      background: #111;
+      color: #33ff66;
+      padding: 3px 10px;
+      border-radius: 4px;
+      letter-spacing: 3px;
+      font-weight: bold;
+      border: 1px solid #333;
+      box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.8);
+    }
+
+    /* カテゴリ見出し */
+    .category-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 1.18rem;
+      font-weight: bold;
+      margin: 30px 0 14px;
+      padding: 6px 12px;
+      background: var(--surface);
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      border-left: 6px solid var(--primary);
+      scroll-margin-top: 60px;
+    }
+
+    .category-sub {
+      font-size: 0.76rem;
+      font-weight: normal;
+      color: var(--subtext);
+    }
+
+    /* メニューグリッド */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 12px;
+      list-style: none;
+    }
+
+    .menu-grid a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      text-decoration: none;
+      color: var(--text);
+      transition: transform 0.16s, border-color 0.16s, box-shadow 0.16s;
+      height: 100%;
+    }
+
+    .menu-grid a:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .menu-grid a.ready {
+      border-left: 4px solid var(--primary);
+    }
+
+    .item-body {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .item-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: bold;
+      font-size: 0.96rem;
+    }
+
+    .item-desc {
+      font-size: 0.78rem;
+      color: var(--subtext);
+      font-weight: normal;
+    }
+
+    .tag-badge {
+      font-size: 0.68rem;
+      padding: 1px 6px;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+
+    .tag-open {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .tag-private {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .tag-wip {
+      background: #f1f5f9;
+      color: #475569;
+    }
+
+    .arrow-icon {
+      font-size: 1.2rem;
+      color: var(--subtext);
+      font-weight: bold;
+    }
+
+    /* モーダル */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+      backdrop-filter: blur(2px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      color: var(--text);
+      max-width: 440px;
+      width: 100%;
+      border-radius: 14px;
+      padding: 22px;
+      border-top: 6px solid var(--primary);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+      animation: popIn 0.2s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to   { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-card h3 {
+      margin-bottom: 8px;
+      font-size: 1.15rem;
+    }
+
+    .modal-card p {
+      font-size: 0.9rem;
+      color: var(--subtext);
+      margin-bottom: 18px;
+    }
+
+    .modal-close {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 9px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+      width: 100%;
+    }
+
+    /* フッター */
+    footer {
+      text-align: center;
+      padding: 32px 16px;
+      margin-top: 48px;
+      background: var(--surface);
+      border-top: 4px solid var(--primary);
+      color: var(--subtext);
+      font-size: 0.85rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 駅名標風ヘッダー -->
+  <header>
+    <div class="header-inner">
+      <div class="station-top-bar">
+        <div class="station-code"><span>MT</span> MT-01 瞬く鉄道総合ターミナル</div>
+        <div id="route-status">運行路線カラー：中央本線・特急あずさ</div>
+      </div>
+
+      <div class="station-sign">
+        <div class="station-title">
+          <h1>🚃 My-Trains Line（瞬く鉄道）</h1>
+          <p>あらゆる鉄道のすべてを載せたページ ― 管理人：特急あずさ17号</p>
+        </div>
+
+        <div class="theme-switcher" aria-label="路線カラー切替">
+          <button class="theme-btn active" onclick="setTheme('theme-azusa', '中央本線・特急あずさ', this)">あずさ</button>
+          <button class="theme-btn" onclick="setTheme('theme-sukarenji', '横須賀・総武快速線', this)">スカレンジ</button>
+          <button class="theme-btn" onclick="setTheme('theme-joban', '常磐線', this)">常磐線</button>
+        </div>
+      </div>
+
+      <!-- 2段式リアルLED発車標 -->
+      <div class="led-board" aria-label="駅発車標">
+        <div class="led-row">
+          <div class="led-type exp">特 急</div>
+          <div class="led-marquee">
+            <span>本日は My-Trains Line（瞬く鉄道）にご乗車いただきありがとうございます。メロディ・放送・鉄道研究・車両図鑑など順次公開中です！</span>
+          </div>
+          <div class="led-clock" id="clock">00:00:00</div>
+        </div>
+        <div class="led-row">
+          <div class="led-type local">ご案内</div>
+          <div class="led-subtext">車内マナー（閲覧ルール）をご確認のうえご乗車ください</div>
+          <div style="color:#ffaa00; font-size:0.8rem; font-weight:bold;">1番線</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 駅ナカ・クイックナビゲーション -->
+  <nav class="quick-nav" aria-label="ページ内目次">
+    <div class="quick-nav-inner">
+      <a href="#cat-guide">📌 ご案内・入口</a>
+      <a href="#cat-sound">🔊 鉄道サウンド</a>
+      <a href="#cat-research">📚 車両・鉄道研究</a>
+      <a href="#cat-play">🎮 旅・ゲーム・エンタメ</a>
+      <a href="#cat-comm">💬 交流・その他</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- 看板車両写真＆運行案内 -->
+    <section class="top-grid">
+      <div class="card photo-box">
+        <div class="photo-frame">
+          <span class="photo-badge">今年のトップ画像</span>
+          <img src="smiletrain.jpg" alt="西武30000系スマイルトレイン">
+        </div>
+        <div>
+          <p class="photo-caption">西武30000系「スマイルトレイン」</p>
+          <p class="photo-sub">目白の近くの踏切で撮りました。</p>
+        </div>
+      </div>
+
+      <div class="card info-box">
+        <div>
+          <h2>📢 駅長室からのお知らせ</h2>
+          <ul class="news-list">
+            <li><span class="news-tag new">NEW</span><span>駅名標デザイン＆路線カラー切替機能を搭載しました！</span></li>
+            <li><span class="news-tag info">公開中</span><span>「注意事項（車内マナー）」ページをまずご確認ください。</span></li>
+            <li><span class="news-tag info">予告</span><span>発車メロディ・車内放送・鉄道研究を順次公開予定です。</span></li>
+          </ul>
+        </div>
+
+        <div class="omikuji-box">
+          <div class="omikuji-header">
+            <span class="omikuji-title">🎫 今日の推し車両きっぷ</span>
+            <button class="omikuji-btn" onclick="drawTrain()">きっぷを引く</button>
+          </div>
+          <div class="omikuji-result" id="omikuji-result">
+            ボタンを押すと今日のラッキー車両が出発進行します！
+          </div>
+        </div>
+
+        <div class="counter-box">
+          <span>🚉 累計ご乗車人数</span>
+<a href="https://www.stylemap.co.jp/" title="アクセスカウンター" aria-label="アクセスカウンター"><span class="f-counter" data-dir="68" data-id="1797855679"></span></a>
+<script src="https://www.f-counter.net/js-counter/counter.js" async></script>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. ご案内・入口 -->
+    <div class="category-header" id="cat-guide">
+      <span>📌 ご案内・入口</span>
+      <span class="category-sub">初めての方はこちら</span>
+    </div>
+    <ul class="menu-grid">
+      <li>
+        <a href="attention.html" class="ready">
+          <div class="item-body">
+            <div class="item-title">⚠️ 注意事項 <span class="tag-badge tag-open">公開中</span></div>
+            <div class="item-desc">当サイトの閲覧ルール・著作権・利用案内</div>
+          </div>
+          <span class="arrow-icon">›</span>
+        </a>
+      </li>
+       <li>
+        <a href="自己紹介.html" class="ready">
+          <div class="item-body">
+            <div class="item-title">🪪 管理人プロフィール <span class="tag-badge tag-open">公開中</span></div>
+            <div class="item-desc">管理人たちの好きな路線・車両</div>
+          </div>
+          <span class="arrow-icon">›</span>
+        </a>
+      </li>
+    </ul>
+
+  <!-- 2. 鉄道サウンド -->
+    <div class="category-header" id="cat-sound">
+      <span>🔊 鉄道サウンド</span>
+      <span class="category-sub">メロディ・放送・走行音</span>
+    </div>
+    <ul class="menu-grid">
+      <li>
+        <a href="#" data-private="発車メロディ" onclick="openPrivate(event, this)">
+          <div class="item-body">
+            <div class="item-title">🎵 発車メロディ <span class="tag-badge tag-private">非公開</span></div>
+            <div class="item-desc">各駅の発車メロディ（※現在非公開）</div>
+          </div>
+          <span class="arrow-icon">🔒</span>
+        </a>
+      </li>
+      <li>
+        <a href="#" data-private="接近メロディ" onclick="openPrivate(event, this)">
+          <div class="item-body">
+            <div class="item-title">🔔 接近メロディ <span class="tag-badge tag-private">非公開</span></div>
+            <div class="item-desc">各駅の列車接近メロディ（※現在非公開）</div>
+          </div>
+          <span class="arrow-icon">🔒</span>
+        </a>
+      </li>
+      <li>
+        <a href="#" data-wip="自動放送・車内放送" onclick="openWip(event, this)">
+          <div class="item-body">
+            <div class="item-title">🎙️ 自動放送・アナウンス <span class="tag-badge tag-wip">準備中</span></div>
+            <div class="item-desc">特急・通勤電車の車内自動放送や駅放送</div>
+          </div>
+          <span class="arrow-icon">›</span>
+        </a>
+      </li>
+      <li>
+        <a href="#" data-wip="VVVF・走行音館" onclick="openWip(event, this)">
+          <div class="item-body">
+            <div class="item-title">⚡ VVVF・走行音館 <span class="tag-badge tag-wip">準備中</span></div>
+            <div class="item-desc">インバータ変調音・ジョイント音の収録集</div>
+          </div>
+          <span class="arrow-icon">›</span>
+        </a>
+      </li>
+    </ul>
+
+    <!-- 3. 車両・鉄道研究 -->
+    <div class="category-header" id="cat-research">
+      <span>📚 車両・鉄道研究</span>
+      <span class="category-sub">図鑑・ダイヤ・歴史</span>
+    </div>
+    <ul class="menu-grid">
+      <li>
+        <a href="#" data-wip="車両形式図鑑" onclick="openWip(event, this)">
+          <div class="item-body">
+            <div class="item-title">🚆 車両形式図鑑 <span class="tag-badge tag-wip">準備中</span></div>
+            <div class="item-desc">JR・私鉄の注目車両スペック＆写真ギャラリー</div>
+          </div>
+          <span class="arrow-icon">›</span>
+        </a>
+      </li>
+      <li>
+        <a href="#" data-wip="鉄道研究レポート" onclick="openWip(event, this)">
+          <div class="item-body">
+            <div class="item-title">📝 鉄道研究レポート <span class="tag-badge tag-wip">準備中</span></div>
+            <div class="item-desc">ダイヤ考察・路線比較・車両の仕組み解説</div>
+          </div>
+          <span class="arrow-icon">›</span>
+        </a>
+      </li>
+    </ul>
+
+    <!-- 4. 旅・ゲーム・エンタメ -->
+    <div class="category-header" id="cat-play">
+      <span>🎮 旅・ゲーム・エンタメ</span>
+      <span class="category-sub">乗車記・クイズ</span>
+    </div>
+    <ul class="menu-grid">
+      <li>
+        <a href="#" data-wip="乗り鉄・旅行記" onclick="openWip(event, this)">
+          <div class="item-body">
+            <div class="item-title">🎫 乗り鉄・旅行記 <span class="tag-badge tag-wip">準備中</span></div>
+            <div class="item-desc">特急列車やローカル線の乗車レポート</div>
+          </div>
+          <span class="arrow-icon">›</span>
+        </a>
+      </li>
+      <li>
+        <a href="#" data-wip="鉄道クイズ検定" onclick="openWip(event, this)">
+          <div class="item-body">
+            <div class="item-title">❓ 鉄道クイズ検定 <span class="tag-badge tag-wip">準備中</span></div>
+            <div class="item-desc">駅名・車両・メロディの知識に挑戦！</div>
+          </div>
+          <span class="arrow-icon">›</span>
+        </a>
+      </li>
+    </ul>
+
+    <!-- 5. 交流・その他 -->
+     <div class="category-header" id="cat-comm">
+      <span>💬 交流・その他</span>
+      <span class="category-sub">掲示板・リンク</span>
+    </div>
+    <ul class="menu-grid">
+      <li>
+        <a href="#" data-wip="駅ナカ掲示板" onclick="openWip(event, this)">
+          <div class="item-body">
+            <div class="item-title">📮 駅ナカ掲示板 <span class="tag-badge tag-wip">準備中</span></div>
+            <div class="item-desc">ご乗車記念の書き込み・リクエストはこちら</div>
+          </div>
+          <span class="arrow-icon">›</span>
+        </a>
+      </li>
+      <li>
+        <a href="#" data-wip="鉄道リンク集" onclick="openWip(event, this)">
+          <div class="item-body">
+            <div class="item-title">🔗 鉄道リンク集 <span class="tag-badge tag-wip">準備中</span></div>
+            <div class="item-desc">おすすめの鉄道関連サイト・公式情報</div>
+          </div>
+          <span class="arrow-icon">›</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://ws.formzu.net/fgen/S574103222/" target="_blank" rel="noopener noreferrer" class="ready">
+          <div class="item-body">
+            <div class="item-title">✉️ お問い合わせ・メール <span class="tag-badge tag-open">公開中</span></div>
+            <div class="item-desc">ご意見・ご感想・リクエストはこちら</div>
+          </div>
+          <span class="arrow-icon">›</span>
+        </a>
+      </li>
+    </ul>
+  </main>
+
+  <!-- モーダル -->
+  <div class="modal-backdrop" id="wip-modal" onclick="if(event.target===this)closeWip()">
+    <div class="modal-card">
+      <h3 id="modal-title">🚧 この車両はただいま回送（準備）中です</h3>
+      <p id="modal-desc">現在公開に向けて鋭意整備中です。公開までもうしばらくお待ちください！</p>
+      <button class="modal-close" onclick="closeWip()">ホームへ戻る</button>
+    </div>
+  </div>
+
+  <!-- フッター -->
+  <footer>
+    <div class="footer-links">
+      <a href="#">ホーム</a>
+      <a href="attention.html">注意事項</a>
+      <a href="#cat-sound">鉄道サウンド</a>
+      <a href="#cat-research">車両研究</a>
+    </div>
+    <p>&copy; 2026 My-Trains Line（瞬く鉄道） / 管理人：特急あずさ17号</p>
+  </footer>
+
+  <script>
+    function setTheme(themeClass, label, btn) {
+      document.body.className = themeClass;
+      document.getElementById('route-status').textContent = '運行路線カラー：' + label;
+      document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      const ss = String(now.getSeconds()).padStart(2, '0');
+      document.getElementById('clock').textContent = `${hh}:${mm}:${ss}`;
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    const trains = [
+      "【大吉】E353系 特急あずさ ― 快適な振り子制御で今日も定時運行！",
+      "【大吉】西武30000系 スマイルトレイン ― 笑顔あふれる素敵な1日に！",
+      "【中吉】E235系1000番台 スカレンジ ― 最新のグリーン車でゆったり気分！",
+      "【吉】E657系 特急ひたち・ときわ ― 常磐線を疾走するスマートな特急！",
+      "【超大吉】923形 ドクターイエロー ― 見かけたら超ラッキーな幸運の車両！"
+    ];
+    function drawTrain() {
+      const pick = trains[Math.floor(Math.random() * trains.length)];
+      document.getElementById('omikuji-result').textContent = pick;
+    }
+
+    (function () {
+      let count = parseInt(localStorage.getItem('mytrains_visits') || '128', 10) + 1;
+      localStorage.setItem('mytrains_visits', count);
+      document.getElementById('visit-count').textContent = String(count).padStart(6, '0');
+    })();
+
+    function openWip(e, el) {
+      e.preventDefault();
+      const name = el.getAttribute('data-wip') || 'このページ';
+      document.getElementById('modal-title').textContent = `🚧 「${name}」は現在整備中です`;
+      document.getElementById('modal-desc').textContent = '現在公開に向けて鋭意整備中です。公開までもうしばらくお待ちください！';
+      document.getElementById('wip-modal').classList.add('open');
+    }
+
+    function openPrivate(e, el) {
+      e.preventDefault();
+      const name = el.getAttribute('data-private') || 'このコンテンツ';
+      document.getElementById('modal-title').textContent = `🔒 「${name}」は現在非公開です`;
+      document.getElementById('modal-desc').textContent = '権利関係および管理上の都合により、現在このページは非公開設定となっています。';
+      document.getElementById('wip-modal').classList.add('open');
+    }
+
+    function closeWip() {
+      document.getElementById('wip-modal').classList.remove('open');
+    }
+  </script>
+</body>
+</html>
